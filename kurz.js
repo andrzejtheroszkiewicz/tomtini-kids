@@ -1,9 +1,11 @@
-/* Version „Kurz“ (zum Vergleich): sichtbar bleiben Hero, Generator, Material in einer Zeile und der Notfall.
+/* Mobile Version „Kurz“: sichtbar bleiben Hero, Generator, Material in einer Zeile und der Notfall.
    Alles andere liegt hinter „Mehr von Tomte“ und klappt auf Wunsch auf. Nichts wird gelöscht.
    Dazu ein Knopf „An andere Eltern schicken“, der nur tomtini.kids teilt, nie den Plan mit den Namen.
-   Aktiv nur mit ?kurz in der Adresse oder window.TOMTINI_KURZ = true. */
+   Aktiv auf Handys (Fensterbreite bis 760 px, entschieden beim Laden, damit beim Drehen nichts springt).
+   Zum Testen: ?kurz erzwingt die kurze, ?voll die lange Fassung. */
 (function () {
-  var an = window.TOMTINI_KURZ === true || /(^|[?&])kurz\b/.test(location.search);
+  var q = location.search;
+  var an = !/(^|[?&])voll\b/.test(q) && (/(^|[?&])kurz\b/.test(q) || matchMedia('(max-width: 760px)').matches);
   if (!an) return;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   document.documentElement.classList.add('kurz');
