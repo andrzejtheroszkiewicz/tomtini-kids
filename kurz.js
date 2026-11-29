@@ -90,4 +90,29 @@
   }
   einsetzen();
   if (out) new MutationObserver(einsetzen).observe(out, { childList: true });
+  /* 5. Hero mobil schlank: ohne Rubi-Notiz, ohne Countdown-Tafel, ohne „Erst einen Brief lesen“ (per CSS unter html.kurz) */
+
+  /* 6. Beim Scrollen gleiten die Elemente nacheinander von unten herein */
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    var SEL = '#site > section:not(.hero) h2, #site > section:not(.hero) h3, #site > section:not(.hero) .sub, .kurz-wege, .wahl-k, .notfall-grid > *';
+    var warte = [], tick = null;
+    var beob = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { beob.unobserve(e.target); warte.push(e.target); } });
+      if (!tick) tick = requestAnimationFrame(function () {
+        warte.sort(function (a, b) { return a.getBoundingClientRect().top - b.getBoundingClientRect().top; });
+        warte.forEach(function (el, i) { el.style.transitionDelay = Math.min(i * 90, 450) + 'ms'; el.classList.add('gleit-da'); });
+        warte = []; tick = null;
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    var gleiter = function () {
+      document.querySelectorAll(SEL).forEach(function (el) {
+        if (el.classList.contains('gleit') || el.closest('#top')) return;
+        el.classList.add('gleit'); beob.observe(el);
+      });
+    };
+    gleiter();
+    /* neu eingesetzte oder aufgeklappte Teile bekommen das auch */
+    new MutationObserver(function () { gleiter(); }).observe(document.getElementById('site'), { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
+    document.addEventListener('transitionend', function (e) { if (e.target.classList && e.target.classList.contains('gleit-da')) e.target.style.transitionDelay = ''; });
+  }
 })();

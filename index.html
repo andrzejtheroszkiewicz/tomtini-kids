@@ -505,6 +505,9 @@ html.kurz #material .wrap>*:not(.kurz-mat){display:none}
 .kurz-wege span{color:var(--mist)}
 .kurz-wege a{color:inherit;text-decoration:underline;text-underline-offset:4px}
 html.kurz .kurz-zu{display:none}
+html.kurz .hero-magie,html.kurz .hero .tafel,html.kurz .hero .cta a[href="#brief"]{display:none}
+html.kurz .gleit{opacity:0;transform:translateY(26px)}
+html.kurz .gleit.gleit-da{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
 .wahl.kurz-kacheln{grid-template-columns:repeat(3,1fr);margin-top:26px}
 .wahl-k.kurz-kachel{min-height:0}
 .wahl-k.kurz-kachel b{font-size:clamp(24px,2.4vw,32px)}
@@ -1819,7 +1822,7 @@ details.streich[open]>summary::after{content:"–"}
 <script src="content.js?v=20261129a"></script>
 <script src="app.js?v=20261128a"></script>
 <script>window.TOMTINI_SCHRITTE=true;window.TOMTINI_WEGE=true</script><script src="schritte.js" defer></script>
-<script src="zwei-wege.js" defer></script><script src="kurz.js?v=2" defer></script>
+<script src="zwei-wege.js" defer></script><script src="kurz.js?v=3" defer></script>
 <script src="z.js?v=20261117" defer></script>
 <script>
 (function(){
