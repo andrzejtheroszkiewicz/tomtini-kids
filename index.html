@@ -498,6 +498,21 @@ html.ks-lock,html.ks-lock body{overflow:hidden}
 .notiz input[type=text]:focus-visible{outline-offset:1px}
 .notiz-fuss{grid-column:1/-1;font-family:var(--body);font-size:14px;color:var(--mist)}
 
+/* Version „Kurz“ (nur mit ?kurz aktiv) */
+html.kurz #material .wrap>*:not(.kurz-mat){display:none}
+.kurz-mat .sub{max-width:46ch}
+.kurz-wege{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:18px;font-weight:700}
+.kurz-wege span{color:var(--mist)}
+.kurz-wege a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+html.kurz .kurz-zu{display:none}
+.wahl.kurz-kacheln{grid-template-columns:repeat(3,1fr);margin-top:26px}
+.wahl-k.kurz-kachel{min-height:0}
+.wahl-k.kurz-kachel b{font-size:clamp(24px,2.4vw,32px)}
+.kurz-kachel .wahl-plus{transition:transform .25s}
+.kurz-kachel.auf{border-color:var(--lamp)}.kurz-kachel.auf .wahl-plus{transform:rotate(45deg)}
+.kurz-teilen{white-space:nowrap}
+@media(max-width:900px){.wahl.kurz-kacheln{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.wahl.kurz-kacheln{grid-template-columns:1fr}}
 /* Notfall */
 .notfall-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
 .notfall-grid button{text-align:left;background:var(--dusk);border:1px solid var(--line);border-radius:0;padding:15px 17px;cursor:pointer;font-weight:600;display:grid;gap:3px;min-height:48px}
@@ -1804,7 +1819,7 @@ details.streich[open]>summary::after{content:"–"}
 <script src="content.js?v=20261129a"></script>
 <script src="app.js?v=20261128a"></script>
 <script>window.TOMTINI_SCHRITTE=true;window.TOMTINI_WEGE=true</script><script src="schritte.js" defer></script>
-<script src="zwei-wege.js" defer></script>
+<script src="zwei-wege.js" defer></script><script src="kurz.js?v=1" defer></script>
 <script src="z.js?v=20261117" defer></script>
 <script>
 (function(){
