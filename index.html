@@ -693,6 +693,13 @@ input[type=text],input[type=date],textarea,select.inp{border:2px solid var(--lin
 .wege-link{background:none;border:0;padding:8px 0;font:inherit;color:var(--snow);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
 body.weg-muede #site>section:not(#generator){display:none}
 @media(max-width:700px){.wahl{grid-template-columns:1fr}.wahl-k{min-height:0}}
+/* Die zwei Wege: leicht hervorgehoben, Zeit oben rechts, bündig mit dem Plus darunter */
+.wege-box .wahl-k{background:color-mix(in srgb,var(--lamp) 7%,transparent)}
+.wege-box .wahl-k:hover{background:color-mix(in srgb,var(--lamp) 12%,transparent)}
+.wege-box .wahl-k b{grid-column:1;grid-row:1;align-self:baseline}
+.wahl-zeit{grid-column:2;grid-row:1;align-self:baseline;justify-self:end;font-style:normal;font-size:15px;font-weight:700;color:var(--mist);white-space:nowrap}
+.wege-box .wahl-plus{justify-self:end;width:auto}
+
 .st-zahl{font-size:15px;color:var(--mist);margin:0 0 10px}
 /* Notfall: Tagsüber und Tomte erzählt als eigene Kapitel, klar getrennt */
 #notfall .unter{margin-top:80px;padding-top:36px;border-top:2px solid var(--line);gap:14px}
@@ -1828,7 +1835,7 @@ details.streich[open]>summary::after{content:"–"}
 <script src="content.js?v=20261129a"></script>
 <script src="app.js?v=20261129a"></script>
 <script>window.TOMTINI_SCHRITTE=true;window.TOMTINI_WEGE=true</script><script src="schritte.js" defer></script>
-<script src="zwei-wege.js?v=2" defer></script><script src="kurz.js?v=4" defer></script>
+<script src="zwei-wege.js?v=3" defer></script><script src="kurz.js?v=4" defer></script>
 <script src="z.js?v=20261117" defer></script>
 <script>
 /* Druckansicht auf schmalen Bildschirmen: A4-Blätter auf Bildschirmbreite verkleinern, statt sie links und rechts abzuschneiden. Der Druck selbst bleibt A4 in Originalgröße. */

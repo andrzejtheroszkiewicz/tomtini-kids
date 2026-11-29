@@ -16,8 +16,8 @@
   var w = document.createElement('div'); w.className = 'wege-box';
   w.innerHTML =
     '<div class="wahl" role="group" aria-label="Wie wollt ihr anfangen?">' +
-      '<button type="button" class="wahl-k" data-weg="muede"><b>Schnell</b><span>Namen rein, drucken, fertig.</span><i class="wahl-plus" aria-hidden="true">+</i></button>' +
-      '<button type="button" class="wahl-k" data-weg="entdecken"><b>Ausführlich</b><span>Alles selbst einstellen.</span><i class="wahl-plus" aria-hidden="true">+</i></button>' +
+      '<button type="button" class="wahl-k" data-weg="muede"><b>Schnell</b><em class="wahl-zeit">ca. 2 Min.</em><span>Namen rein, drucken, fertig.</span><i class="wahl-plus" aria-hidden="true">+</i></button>' +
+      '<button type="button" class="wahl-k" data-weg="entdecken"><b>Ausführlich</b><em class="wahl-zeit">ca. 5 Min.</em><span>Alles selbst einstellen.</span><i class="wahl-plus" aria-hidden="true">+</i></button>' +
     '</div>' +
     '<div class="muede" hidden>' +
       '<label class="muede-l" for="muedeName">Namen der Kinder</label>' +
