@@ -204,7 +204,7 @@
     if(ti > 23) return "";
     const prep = ti+1; // -1 = Vorabend vorbereiten (am Abend davor)
     let inner="";
-    if(prep===-1){ const v=C.vorabend; inner=`<p class="eyebrow">Heute Abend vorbereiten · Vorabend, ${fmt(dateOf(-1))}</p><h3>${v.titel} <span class="minbadge">${v.basis.min} Min</span></h3><p><button type="button" class="btn btn-primary btn-mini" data-openheute="-1">Im Kalender öffnen</button> ${doneBtn("v")}</p>`; }
+    if(prep===-1){ const v=C.vorabend; inner=`<p class="eyebrow">Heute Abend vorbereiten · Vorabend, ${fmt(dateOf(-2))}</p><h3>${v.titel} <span class="minbadge">${v.basis.min} Min</span></h3><p><button type="button" class="btn btn-primary btn-mini" data-openheute="-1">Im Kalender öffnen</button> ${doneBtn("v")}</p>`; }
     else if(prep<=23){ const day=C.tage[prep]; inner=`<p class="eyebrow">Heute Abend vorbereiten · Brief für morgen früh, ${fmt(dateOf(prep))}</p><h3>Tag ${day.n} · ${fill(day.titel)} <span class="minbadge">${eveningMin(prep)} Min</span></h3><p><button type="button" class="btn btn-primary btn-mini" data-openheute="${prep}">Im Kalender öffnen</button> ${doneBtn(prep)}</p>`; }
     else { inner=`<p class="eyebrow">Heute</p><h3>Der letzte Brief lag heute Morgen da.</h3><p>Mimi schläft vor der Tür. Am 6. Januar zieht sie ins Winterquartier.</p>`; }
     const lag = ti>=0 ? `<p class="help">Heute Morgen lag: Tag ${C.tage[ti].n} · ${fill(C.tage[ti].titel)}</p>` : (ti===-1?`<p class="help">Heute Morgen lag: der Zettel von Rubi.</p>`:"");
@@ -241,7 +241,7 @@
     let h=`<div class="kal-kopf"><h3>Die 24 Tage</h3></div>`;
     h+=`<p class="kal-legende"><span><i class="mk-min">7 Min</i> am Abend</span><span><i class="mk">●</i> Streich geplant <i class="mk">○</i> zweiter Abend</span></p>`;
     h+=`<div class="kal" id="kal">`;
-    const vd=dateOf(-1);
+    const vd=dateOf(-2);
     h+=`<button type="button" class="kal-vor ${state.done.v?"done":""} ${ti>=0?"vorbei":""} ${openDay===-1?"offen":""}" data-open="-1" aria-expanded="${openDay===-1}"><span class="kn">0</span><span class="kt">Vorabend · ${C.vorabend.titel}</span><span class="kd">${fmt(vd)} · Zettel von Rubi${state.done.v?" · ✓":""}</span></button>`;
     const newSig={};
     C.tage.forEach((day,i)=>{ const d=dateOf(i), mode=state.modes[i]; const s=val('streichPlan')!=="aus"&&!(state.streichOff||{})[i]&&streichFuer(i); const k=$('#klein').checked&&C.klein[day.n]; const sig=s?s.x.id+":"+s.teil:""; const neu=prevSig!==null&&prevSig[i]!==sig; newSig[i]=sig;
@@ -249,7 +249,7 @@
       h+=`<button type="button" class="${cls}" data-open="${i}" aria-expanded="${openDay===i}" title="Tag ${day.n} · ${fill(day.titel).replace(/"/g,"&quot;")} · Kapitel ${day.kap}: ${kapNames[day.kap]}"><span class="kn">${day.n}</span><span class="kd">${WD[d.getDay()]}</span><span class="km"><i class="mk-min">${eveningMin(i)} Min</i>${s?`<i class="mk mk-f" aria-label="Streich${s.teil===2?", zweiter Abend":""}">${s.teil===2?"○":"●"}</i>`:""}${state.done[i]?'<span class="sr">vorbereitet</span>':""}</span>${mode==="reise"?'<span class="kx">unterwegs</span>':mode==="wenig"?'<span class="kx">wenig Zeit</span>':""}</button>`; });
     h+=`</div>`; prevSig=newSig; return h; }
   function detailHTML(i){ const isV=i===-1; const day=isV?null:C.tage[i]; const p=isV?vorabendHTML():dayParts(day,i); const mode=isV?null:state.modes[i];
-    const titel=isV?C.vorabend.titel:fill(day.titel); const d=dateOf(i);
+    const titel=isV?C.vorabend.titel:fill(day.titel); const d=isV?dateOf(-2):dateOf(i);
     let head=`<div class="kd-kopf"><span class="num">${isV?0:day.n}</span><div><h4>${titel}</h4><p class="date">${isV?"Vorabend · "+fmt(d):"Die Kinder finden es am "+fmt(d)}${mode==="wenig"?" · wenig Zeit":mode==="reise"?" · unterwegs":""}</p></div><button type="button" class="kd-zu" data-close aria-label="Schließen">×</button></div>`;
     const umschalter=isV?"":`<div class="zug"><span class="t">Dieser Tag</span><span class="mode tmode" role="group" aria-label="Dieser Tag">${[["","Normal"],["wenig","Wenig Zeit"],["reise","Unterwegs"]].map(([v,t])=>`<button type="button" data-tmode="${v}" data-ti="${i}" aria-pressed="${(mode||"")===v}">${t}</button>`).join("")}</span></div>`;
     if(false){ const on=wantsExtra(i); head+=`<span class="mode"><button type="button" data-i="${i}" data-l="basis" aria-pressed="${!on}">Nötiges</button><button type="button" data-i="${i}" data-l="we" aria-pressed="${on}">+ Zugabe</button></span>`; }
@@ -382,9 +382,9 @@
   function printSingle(title,paras,von){ openPV(title,sheets([cell(title+" · von "+vonName(von),paras,null,false)],"Notfall-Brief: ausschneiden und hinlegen.")); }
   function printPlan(){ const rows=[]; const v=C.vorabend;
     const row=(d,label,b,e,mode,n)=>{ const mins=(b?b.min:0)+(e?e.min:0); return `<tr><td class="ck"><span></span></td><td class="d">${fmt(d)}</td><td><strong>${label}</strong>${mode?` <em>(${mode==="wenig"?"wenig Zeit":"unterwegs"})</em>`:""}<div class="mat">${b?b.t+" · "+b.zeit:""}${e?" · Zugabe: "+e.t:""}</div></td><td class="mat">${lego((b?b.m:"")+(e?" · "+e.m:""))}</td><td>${mins}</td></tr>`; };
-    rows.push(row(dateOf(-1),"Vorabend · "+v.titel,v.basis,(val('aufwand')==="we"?v.extra:null),null,0));
-    rows.push(row(dateOf(-1),"Nach dem JA · "+v.ja.t,v.ja,null,null,0));
-    rows.push(row(dateOf(-2),"Vorlesen · "+C.geschichte.titel,{t:"Kapitel 1, 2, 3 und 6",x:"Am Abend davor vorlesen: Woher Tomte kommt, warum ihn niemand sehen darf, wie die Tür entsteht. Kapitel 4 und 5 (Mimi und Rubi) kommen an Tag 2 bis 4 dazu, Kapitel 7 an Tag 1.",m:"Ausdruck oder Bildschirm",min:8,zeit:"zwei Abende vorher"},null,null,0));
+    rows.push(row(dateOf(-2),"Vorlesen · "+C.geschichte.titel,{t:"Kapitel 1, 2, 3 und 6",x:"Am Abend davor vorlesen: Woher Tomte kommt, warum ihn niemand sehen darf, wie die Tür entsteht. Kapitel 4 und 5 (Mimi und Rubi) kommen an Tag 2 bis 4 dazu, Kapitel 7 an Tag 1.",m:"Ausdruck oder Bildschirm",min:8,zeit:"abends, vor Rubis Zettel"},null,null,0));
+    rows.push(row(dateOf(-2),"Vorabend · "+v.titel,v.basis,(val('aufwand')==="we"?v.extra:null),null,0));
+    rows.push(row(dateOf(-1),v.ja.t,v.ja,null,null,0));
     const kl=$('#klein').checked; const sv=streichPlan(); C.tage.forEach((day,i)=>rows.push(row(dateOf(i),day.n+" · "+fill(day.titel),day.basis,(wantsExtra(i)&&!state.modes[i]?day.extra:null),state.modes[i],day.n)+(kl&&C.klein[day.n]?`<tr><td></td><td></td><td class="mat" colspan="3">Kleinigkeit: ${lego(C.klein[day.n])}</td></tr>`:"")+(sv[i]?`<tr><td></td><td></td><td class="mat" colspan="2">Streich-Vorschlag${sv[i].teil===2?", zweiter Abend":""}: ${sv[i].x.t}${sv[i].teil===1&&sv[i].x.m!=="–"?" · "+sv[i].x.m:""}</td><td class="mat">${sv[i].teil===1?"+"+sv[i].x.min:""}</td></tr>`:"")));
     januarList().forEach(j=>rows.push(row(janDate(j),"Januar · "+j.titel,j.basis,null,null,0)));
     const total=rows.length; const head=`<h3 class="pt">Elternplan · 24 Tage mit Tomte</h3><p class="pt-sub">Für ${names()} · Minuten sind ehrlich geschätzt, „abends vorher“ heißt: am Abend vor dem Brief. Vergessen? Notfall-Brief aus der Kiste. Kalender nie verschieben: Tag = Datum.</p>`;
