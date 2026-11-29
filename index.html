@@ -505,8 +505,13 @@ html.kurz #material .wrap>*:not(.kurz-mat){display:none}
 .kurz-wege span{color:var(--mist)}
 .kurz-wege a{color:inherit;text-decoration:underline;text-underline-offset:4px}
 html.kurz .kurz-zu{display:none}
-html.kurz .hero-magie,html.kurz .hero .tafel,html.kurz .hero .cta a[href="#brief"]{display:none}
-html.kurz .hero .wrap{display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;min-height:calc(100vh - var(--navh,61px) - 64px);min-height:calc(100svh - var(--navh,61px) - 64px);padding-bottom:clamp(36px,6vh,56px)}
+/* Hero schlank, Desktop und Handy: ohne Countdown-Tafel und Rubi-Notiz, Knöpfe zurückhaltend */
+.hero .hero-magie,.hero .tafel{display:none}
+.hero .hero-foot{grid-template-columns:1fr}
+.hero .cta .btn{min-height:40px;padding:9px 18px;font-size:15px}
+.hero .cta .btn-ghost{border:0;padding-left:4px;padding-right:4px;text-decoration:underline;text-underline-offset:4px}
+html.kurz .hero .cta a[href="#brief"]{display:none}
+.hero .wrap{display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;min-height:calc(100vh - var(--navh,61px) - 64px);min-height:calc(100svh - var(--navh,61px) - 64px);padding-bottom:clamp(36px,6vh,56px)}
 html.kurz .gleit{opacity:0;transform:translateY(26px)}
 html.kurz .gleit.gleit-da{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
 .wahl.kurz-kacheln{grid-template-columns:repeat(3,1fr);margin-top:26px}
