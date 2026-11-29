@@ -87,6 +87,8 @@ html.wisch body{min-height:calc(100vh + 90px);min-height:calc(100lvh + 90px)}
 .spot.gesehen::after{animation:none;opacity:0}
 @keyframes puls{0%{transform:scale(.6);opacity:1}80%,100%{transform:scale(2.1);opacity:0}}
 
+/* Mimi: schläft jeden Tag in einem anderen Zimmer, ohne Leuchtpunkt, die Kinder suchen sie */
+.mimi-tipp{position:absolute;z-index:2;border:0;background:none;border-radius:50%;padding:0}
 /* Sprechzettel */
 .zettel{position:absolute;z-index:3;max-width:min(300px,42vw);background:#fffdf6;color:#27306b;border:2px solid var(--nacht);box-shadow:6px 6px 0 rgba(15,20,48,.6);padding:12px 15px;font-size:clamp(15px,1.6vw,19px);line-height:1.28;font-weight:600;pointer-events:none;opacity:0;transform:translateY(6px) scale(.97);transition:opacity .25s,transform .25s}
 .zettel.an{opacity:1;transform:none}
@@ -222,6 +224,7 @@ html.wisch body{min-height:calc(100vh + 90px);min-height:calc(100lvh + 90px)}
     <svg viewBox="0 0 1792 1012" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
       <image id="bildAlt" x="0" y="0" width="1792" height="1012" preserveAspectRatio="xMidYMid slice"/>
       <image id="bildNeu" x="0" y="0" width="1792" height="1012" preserveAspectRatio="xMidYMid slice"/>
+      <image id="mimiBild" x="0" y="0" width="0" height="0" preserveAspectRatio="none"/>
     </svg>
     <div id="amb" aria-hidden="true"></div>
     <div id="spots"></div>
@@ -327,11 +330,23 @@ html.wisch body{min-height:calc(100vh + 90px);min-height:calc(100lvh + 90px)}
       {x:74,y:62,t:"In der Kiste sammelt er Dinge, die er unterwegs findet.",s:"truhe",f:"funken"},
       {x:61,y:40,t:"Den hellsten Stern hat er für euch aufgehängt.",s:"glitzer",f:"funken"},
       {x:42,y:43,t:"Getrocknete Äpfel. Sein Vorrat für den Winter.",s:"bett",f:"ring"},
-      {x:42,y:61,t:"Hier oben schläft Mimi, wenn sie müde ist. Also fast immer.",s:"schnarchen",f:"zzz"},
+      {x:42,y:61,t:"Mimis Korb ist leer. Heute schläft sie woanders.",s:null,f:"ring"},
       {x:24.5,y:53,t:"Der Teddy brummt, wenn man ihn kippt.",s:"teddy",f:"ring"},
       {x:22.3,y:74.5,t:"Ein Kreisel. Er hat ihn heute schon ausprobiert.",s:"kreisel",f:"funken"}]}
   ];
 
+  /* Mimi wechselt jeden Tag das Zimmer (um Mitternacht). x,y,w,h in Prozent des Bildes, ohne Spiegelung */
+  var MIMI={
+    dachkammer:{x:37.72,y:52.15,w:8.16,h:11.45},
+    wohnzimmer:{x:73.57,y:57.75,w:5.66,h:7.96},
+    schlafzimmer:{x:43.04,y:51.47,w:5.91,h:8.30},
+    vorratskammer:{x:60.73,y:39.65,w:4.94,h:6.91},
+    kueche:{x:81.26,y:39.79,w:4.66,h:6.53}
+  };
+  var MIMI_REIHE=["dachkammer","wohnzimmer","schlafzimmer","vorratskammer","kueche"];
+  var MIMI_SAGT=["Psst. Mimi schläft.","Mimi murmelt: „Noch fünf Minuten …“","Mimi schnarcht ganz leise. Nicht wecken.","Mimi dreht sich um und schläft weiter.","Gefunden! Mimi merkt nichts davon."];
+  var mimiHeute=(function(){var d=new Date();var tag=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);return MIMI_REIHE[tag%MIMI_REIHE.length];})();
+  var mimiSatz=0;
   var $=function(s){return document.getElementById(s)};
   var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
   var gross=(Math.min(screen.width,screen.height)*(devicePixelRatio||1))>820 || innerWidth*(devicePixelRatio||1)>1500;
@@ -410,7 +425,9 @@ html.wisch body{min-height:calc(100vh + 90px);min-height:calc(100lvh + 90px)}
     var box=$("amb");box.innerHTML="";if(still)return;
     var R=function(a,b){return a+Math.random()*(b-a)},f2=function(v){return v.toFixed(2)};
     var el=function(cls,x,y,vars,ziel){var i=document.createElement("i");i.className=cls;i.style.left=x+"%";i.style.top=y+"%";for(var k in vars)i.style.setProperty(k,vars[k]);(ziel||box).appendChild(i);return i;};
-    (z.basis===false?[]:BASIS).concat(z.a||[]).forEach(function(a){
+    var extra=(z.a||[]).filter(function(a){return !(a[0]==="n"&&/z/i.test(a[3]))});   /* schwebende Zs nur dort, wo Mimi heute schläft */
+    if(z.id===mimiHeute){var mm=MIMI[z.id];extra.push(["n",mm.x+mm.w*0.62,mm.y+mm.h*0.1,"zZz",5]);}
+    (z.basis===false?[]:BASIS).concat(extra).forEach(function(a){
       var mz=a[a.length-1],mod=mz==="-"?" leise":mz==="+"?" laut":"",fak=mz==="-"?1.45:mz==="+"?.8:1;
       var el0=el;el=function(c,x,y,v,zi){if(v&&v["--t"]&&/^[\d.]+s$/.test(v["--t"]))v["--t"]=f2(parseFloat(v["--t"])*fak)+"s";return el0(c+(/a-(licht|glut|puls|dampf|funkel)/.test(c)?mod:""),x,y,v,zi);};
       switch(a[0]){
@@ -445,7 +462,7 @@ html.wisch body{min-height:calc(100vh + 90px);min-height:calc(100lvh + 90px)}
       var neu=src(i);
       nr=i;$("ort").textContent=(i+1)+" von "+ZIMMER.length+" · "+z.ort;$("text").textContent=z.text;
       $("tipp").hidden=i>1;
-      spotsBauen(z);punkteSetzen();svg.classList.toggle("spiegel",!!z.m);ambBauen(z);
+      mimiSetzen(z);spotsBauen(z);punkteSetzen();svg.classList.toggle("spiegel",!!z.m);ambBauen(z);
       $("zur").hidden=i===0;$("vor").setAttribute("aria-label",i===ZIMMER.length-1?"Licht aus":"Weiter");
       if(!sanft){setz(bildNeu,neu);setz(bildAlt,neu);voll();punkteZeigen(false);laeuft=false;}
       else{
@@ -467,9 +484,25 @@ html.wisch body{min-height:calc(100vh + 90px);min-height:calc(100lvh + 90px)}
     });
   }
 
+  function mimiSetzen(z){
+    var el=$("mimiBild"),m=z.id===mimiHeute?MIMI[z.id]:null;
+    if(!m){setz(el,null);el.setAttribute("width",0);el.setAttribute("height",0);return;}
+    setz(el,"bild/mimi-"+z.id+".webp?v=1");
+    el.setAttribute("x",(m.x*17.92).toFixed(1));el.setAttribute("y",(m.y*10.12).toFixed(1));
+    el.setAttribute("width",(m.w*17.92).toFixed(1));el.setAttribute("height",(m.h*10.12).toFixed(1));
+  }
   function spotsBauen(z){
     var box=$("spots");box.innerHTML="";
-    z.p.forEach(function(h,j){
+    var hier=z.id===mimiHeute;
+    if(hier){ /* unsichtbare Tippfläche über Mimi, kein Leuchtpunkt: sie soll gesucht werden */
+      var m=MIMI[z.id],t=document.createElement("button");t.type="button";t.className="mimi-tipp";
+      t.style.left=X(m.x+m.w/2)-m.w*0.45+"%";t.style.top=(m.y+m.h*0.08)+"%";t.style.width=(m.w*0.9)+"%";t.style.height=(m.h*0.85)+"%";
+      t.setAttribute("aria-label","Mimi");
+      t.onclick=function(ev){ev.stopPropagation();var h={x:m.x+m.w/2,y:m.y+m.h*0.35,t:MIMI_SAGT[mimiSatz++%MIMI_SAGT.length],s:"schnarchen",f:"zzz"};spiel(h.s);effekt(h);zettel(h);};
+      box.appendChild(t);
+    }
+    var mb=hier?MIMI[z.id]:null;   /* Punkte, die auf Mimi liegen würden (Korb, Sessel, Bett), entfallen an ihrem Tag */
+    z.p.filter(function(h){return !(mb&&h.x>mb.x-1.5&&h.x<mb.x+mb.w+1.5&&h.y>mb.y-1.5&&h.y<mb.y+mb.h+1.5)}).forEach(function(h,j){
       var b=document.createElement("button");b.type="button";b.className="spot";
       b.style.left=X(h.x)+"%";b.style.top=h.y+"%";b.style.setProperty("--d",(j*.37)+"s");
       b.setAttribute("aria-label","Leuchtpunkt "+(j+1)+" von "+z.p.length);
