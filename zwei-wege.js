@@ -10,13 +10,14 @@
   if (!gen || !hero || !kinder) return;
   hero.insertAdjacentElement('afterend', gen);           // Generator direkt unter den Hero
   var wrap = gen.querySelector('.wrap'), box = gen.querySelector('.gen'), sub = gen.querySelector('.sub');
-  if (sub) sub.textContent = 'Zwei Wege, derselbe Zauber.';
+  var h2 = gen.querySelector('h2'); if (h2) h2.textContent = 'Euer Wichtel-Dezember, fertig geplant.';
+  if (sub) sub.textContent = '24 Briefe von Tomte, kleine Streiche und ein Plan für jeden Abend. Wie viel wollt ihr selbst einstellen?';
 
   var w = document.createElement('div'); w.className = 'wege-box';
   w.innerHTML =
     '<div class="wahl" role="group" aria-label="Wie wollt ihr anfangen?">' +
-      '<button type="button" class="wahl-k" data-weg="muede"><b>Feierabend</b><span>Ihr seid müde? Dann geht es hier ganz schnell.</span><i class="wahl-plus" aria-hidden="true">+</i></button>' +
-      '<button type="button" class="wahl-k" data-weg="entdecken"><b>Abenteuer</b><span>Alles, mit allem Drum und Dran.</span><i class="wahl-plus" aria-hidden="true">+</i></button>' +
+      '<button type="button" class="wahl-k" data-weg="muede"><b>Schnell</b><span>Namen rein, drucken, fertig.</span><i class="wahl-plus" aria-hidden="true">+</i></button>' +
+      '<button type="button" class="wahl-k" data-weg="entdecken"><b>Ausführlich</b><span>Alles selbst einstellen.</span><i class="wahl-plus" aria-hidden="true">+</i></button>' +
     '</div>' +
     '<div class="muede" hidden>' +
       '<label class="muede-l" for="muedeName">Namen der Kinder</label>' +
