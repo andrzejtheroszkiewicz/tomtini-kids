@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tomtini – Handy in Originalgröße</title>
+<style>
+/* iPhone 13 Pro in echter Größe: Bildschirm 390 × 844 Punkte bei 460 ppi (Faktor 3) = 64,6 × 139,8 mm, Gehäuse 71,5 × 146,7 mm */
+@font-face{font-family:"Switzer";src:url("fonts/switzer.woff2") format("woff2");font-weight:100 900}
+:root{--pxmm:4.8}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(120% 90% at 50% 30%,#f1f0ec,#d9d8d3);font:15px/1.45 Switzer,system-ui,sans-serif;color:#1d1d1b;display:flex;align-items:center;justify-content:center;gap:48px;overflow:auto;min-height:100%;padding:24px}
+.stage{position:relative;flex:none}
+.phone{position:absolute;left:0;top:0;width:71.5mm;height:146.7mm;transform-origin:0 0;border-radius:11.3mm;background:linear-gradient(135deg,#6d6e72,#3a3b3f 40%,#55565a 70%,#2e2f33);padding:.55mm;box-shadow:0 30px 60px -20px rgba(0,0,0,.45),0 8px 18px rgba(0,0,0,.18)}
+.bezel{width:100%;height:100%;border-radius:10.8mm;background:#0b0b0c;padding:2.9mm;position:relative}
+.screen{position:relative;width:64.6mm;height:139.8mm;border-radius:7.85mm;overflow:hidden;background:#12142b}
+.screen iframe{position:absolute;left:0;top:0;width:390px;height:844px;border:0;transform-origin:0 0;background:#12142b}
+.notch{position:absolute;left:50%;top:0;width:26.8mm;height:5.3mm;transform:translateX(-50%);background:#0b0b0c;border-radius:0 0 3.4mm 3.4mm;z-index:3;pointer-events:none}
+.sbar{position:absolute;left:0;right:0;top:0;height:7.8mm;display:flex;justify-content:space-between;align-items:center;padding:0 6.2mm 0 7.4mm;z-index:2;pointer-events:none;font-weight:600;font-size:2.75mm;letter-spacing:-.01em;color:#fff;mix-blend-mode:difference}
+.sbar i{display:flex;gap:1.2mm;align-items:center}
+.home{position:absolute;left:50%;bottom:1.4mm;width:22.4mm;height:.85mm;border-radius:1mm;background:#fff;mix-blend-mode:difference;transform:translateX(-50%);z-index:2;pointer-events:none}
+.side{position:absolute;width:.9mm;border-radius:.4mm;background:#4a4b4f}
+.side.l1{left:-.8mm;top:22mm;height:6mm}.side.l2{left:-.8mm;top:33mm;height:11mm}.side.l3{left:-.8mm;top:47mm;height:11mm}.side.r{right:-.8mm;top:36mm;height:17mm}
+aside{width:250px;flex:none}
+aside h1{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:0 0 6px}
+aside p{margin:0 0 14px;color:#55544f}
+button{font:inherit;font-weight:550;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.7);box-shadow:0 8px 20px -8px rgba(0,0,0,.25);cursor:pointer;color:#1d1d1b}
+button.primary{background:#1d1d1b;color:#fff;border-color:#1d1d1b}
+button:focus-visible{outline:3px solid #ffbe3a;outline-offset:2px}
+.cal{position:fixed;inset:0;background:rgba(233,233,230,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;z-index:10}
+.cal.on{display:flex}
+.calbox{display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center;max-width:520px}
+.card{width:calc(85.6 * var(--pxmm) * 1px);height:calc(53.98 * var(--pxmm) * 1px);border-radius:calc(3.18 * var(--pxmm) * 1px);border:2px dashed #1d1d1b;background:rgba(255,190,58,.18)}
+input[type=range]{width:360px;accent-color:#1d1d1b}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.hint{font-size:13px;color:#6a6964}
+@media (max-width:760px){body{gap:0;padding-top:70px}aside{position:fixed;top:10px;right:10px;width:auto;z-index:5}aside h1,aside p{display:none}aside .row{gap:6px}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="phone" id="phone">
+    <span class="side l1"></span><span class="side l2"></span><span class="side l3"></span><span class="side r"></span>
+    <div class="bezel">
+      <div class="screen" id="screen">
+        <div class="notch"></div>
+        <div class="sbar"><span id="clock">9:41</span><i aria-hidden="true"><svg width="17" height="11" viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.6" y="4.6" width="3" height="6.4" rx="1"/><rect x="9.2" y="2.3" width="3" height="8.7" rx="1"/><rect x="13.8" y="0" width="3" height="11" rx="1"/></svg><svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.2" fill="none" stroke="#fff" opacity=".45"/><rect x="2" y="2" width="16" height="8" rx="2" fill="#fff"/><rect x="22.6" y="4" width="1.6" height="4" rx=".8" fill="#fff" opacity=".45"/></svg></i></div>
+        <iframe id="app" title="Tomtini" src="index.html"></iframe>
+        <div class="home"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<aside>
+  <h1>iPhone 13 Pro, Originalgröße</h1>
+  <p>Die echte Seite, bedienbar mit der Maus: scrollen, Namen eingeben, Plan ansehen.</p>
+  <p class="hint" id="calState"></p>
+  <div class="row" style="justify-content:flex-start;margin-top:14px"><button class="primary" type="button" id="calOpen">Größe einstellen</button><button type="button" id="reload">Neu laden</button></div>
+</aside>
+<div class="cal" id="cal" role="dialog" aria-modal="true" aria-labelledby="calT">
+  <div class="calbox">
+    <h1 id="calT" style="margin:0;font-size:24px;font-weight:600">Einmal mit einer Karte einstellen</h1>
+    <p style="margin:0;color:#55544f">Halte eine EC- oder Kreditkarte an den Bildschirm und schiebe den Regler, bis der Rahmen genau so groß ist wie die Karte. Das wird für diesen Browser gemerkt.</p>
+    <div class="card" aria-hidden="true"></div>
+    <label for="calR" class="hint">Kartengröße</label>
+    <input type="range" id="calR" min="2.5" max="9" step="0.01">
+    <div class="row"><button type="button" id="calMinus" aria-label="Etwas kleiner">−</button><button type="button" id="calPlus" aria-label="Etwas größer">+</button><button class="primary" type="button" id="calOk">Fertig</button><button type="button" id="calNo">Abbrechen</button></div>
+    <label for="calP" class="hint">Oder deinen Bildschirm wählen</label>
+    <select id="calP" style="font:inherit;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(0,0,0,.12);background:#fff"></select>
+    <p class="hint">Nur bei Browser-Zoom 100 %. Am anderen Bildschirm neu einstellen.</p>
+  </div>
+</div>
+<script>
+{
+  const KEY = 'tomtini-pxmm', $ = id => document.getElementById(id);
+  let saved = null; try { saved = parseFloat(localStorage.getItem(KEY)); } catch (e) {}
+  // Bildschirme mit Standard-Skalierung: Breite in CSS-Pixeln (screen.width) → CSS-Pixel je mm
+  const PRESETS = [['MacBook Air 13″ (bis 2020)', 1440, 5.03], ['MacBook Air 13,6″', 1470, 5.08], ['MacBook Air 15″', 1710, 5.24], ['MacBook Pro 14″', 1512, 5.0], ['MacBook Pro 16″', 1728, 5.0], ['MacBook Pro 13″', 1280, 4.47], ['iMac 24″', 2240, 4.31], ['Studio Display 27″ / 5K', 2560, 4.29], ['Monitor 27″ Full HD', 1920, 3.22], ['Monitor 24″ Full HD', 1920, 3.62]];
+  const auto = PRESETS.find(p => p[1] === window.screen.width);
+  let pxmm = saved > 2 ? saved : auto ? auto[2] : 4.8, how = saved > 2 ? 'Eingestellt auf deinen Bildschirm.' : auto ? 'Erkannt: ' + auto[0] + '. Für exakt: einmal mit Karte einstellen.' : 'Größe geschätzt. Für exakt: einmal mit Karte einstellen.';
+  const app = $('app'), phone = $('phone'), stage = $('stage'), screen = $('screen');
+  /* Im echten Browser bleibt oberhalb der Seite die Safari-Leiste, hier übernimmt das die Statusleiste des Rahmens;
+     die Navigation rutscht deshalb um deren Höhe nach unten, damit nichts überlappt. */
+  app.addEventListener('load', () => {
+    try {
+      const d = app.contentDocument, s = d.createElement('style');
+      s.textContent = '.nav{top:47px!important}';
+      d.head.appendChild(s);
+    } catch (e) {}
+  });
+  function layout() {
+    document.documentElement.style.setProperty('--pxmm', pxmm);
+    // mm-Maße im Rahmen sind CSS-mm (96 dpi); auf echte mm umrechnen
+    const s = pxmm / (96 / 25.4);
+    phone.style.transform = 'scale(' + s + ')';
+    stage.style.width = (71.5 * pxmm) + 'px'; stage.style.height = (146.7 * pxmm) + 'px';
+    // App-Inhalt 390 × 844 Punkte füllt den Bildschirm von 64,6 mm Breite
+    app.style.transform = 'scale(' + (64.6 * (96 / 25.4) / 390) + ')';
+    $('calR').value = pxmm;
+    $('calState').textContent = how;
+  }
+  const set = v => { pxmm = Math.min(9, Math.max(2.5, +v)); layout(); };
+  $('calR').addEventListener('input', e => set(e.target.value));
+  $('calMinus').onclick = () => set(pxmm - .02); $('calPlus').onclick = () => set(pxmm + .02);
+  let before = pxmm;
+  $('calOpen').onclick = () => { before = pxmm; $('cal').classList.add('on'); $('calR').focus(); };
+  $('calP').innerHTML = '<option value="">Bildschirm …</option>' + PRESETS.map((p, i) => '<option value="' + i + '">' + p[0] + '</option>').join('');
+  $('calP').onchange = e => { if (e.target.value !== '') set(PRESETS[+e.target.value][2]); };
+  $('calOk').onclick = () => { saved = pxmm; how = 'Eingestellt auf deinen Bildschirm.'; try { localStorage.setItem(KEY, String(pxmm)); } catch (e) {} $('cal').classList.remove('on'); layout(); };
+  const close = () => { set(before); $('cal').classList.remove('on'); };
+  $('calNo').onclick = close; $('cal').addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  $('reload').onclick = () => { app.src = app.src; };
+  const tick = () => { const d = new Date(); $('clock').textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); };
+  tick(); setInterval(tick, 20000);
+  layout();
+}
+</script>
+</body>
+</html>
