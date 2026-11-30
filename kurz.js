@@ -57,6 +57,15 @@
     var sec = document.getElementById(a.getAttribute('href').slice(1));
     if (sec && sec.classList.contains('kurz-zu')) { var k = kach.querySelector('[aria-controls="' + sec.id + '"]'); if (k) k.click(); }
   }, true);
+  /* Zeigt die Adresse beim Laden schon auf einen zugeklappten Teil (z. B. „← Tomtini" aus der
+     Werkstatt führt auf „../#medien"), stand das Sprungziel bereits fest, bevor hier eingeklappt
+     und umsortiert wurde – die Seite landete dadurch hinter der Navigationsleiste. Jetzt wird
+     stattdessen aufgeklappt und neu an die richtige Stelle gescrollt. */
+  var zielHash = (location.hash || '').slice(1);
+  if (zielHash) {
+    var zielKachel = kach.querySelector('[aria-controls="' + zielHash + '"]');
+    if (zielKachel) zielKachel.click();
+  }
 
   /* 3. Menü: Plan, Notfall, Mehr */
   var nav = $('#nav .nav-in');
