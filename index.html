@@ -1905,13 +1905,15 @@ details.streich[open]>summary::after{content:"–"}
   /* Mobiles Menü */
   (function(){
     var knopf=$('#menueKnopf'), panel=$('#menue'), zu=$('#menueZu'); if(!knopf||!panel) return;
-    var links=[].slice.call(panel.querySelectorAll('a'));
+    /* Links() live abfragen, nicht einmalig einsammeln: die Kurz-Fassung (kurz.js) tauscht die
+       Menü-Links nach dem Laden aus, sonst würde „Schließen beim Antippen" daran vorbeigehen. */
+    function links(){ return [].slice.call(panel.querySelectorAll('a')); }
     function auf(){
       panel.hidden=false; panel.classList.add('offen');
       document.documentElement.classList.add('menue-offen');
       knopf.setAttribute('aria-expanded','true');
       var akt=nav.querySelector('a.aktiv'), id=akt?akt.getAttribute('href'):null;
-      links.forEach(function(a){ a.classList.toggle('aktiv', !a.classList.contains('ziel') && a.getAttribute('href')===id); });
+      links().forEach(function(a){ a.classList.toggle('aktiv', !a.classList.contains('ziel') && a.getAttribute('href')===id); });
       zu.focus();
     }
     function zuMachen(fokus){
@@ -1922,12 +1924,12 @@ details.streich[open]>summary::after{content:"–"}
     }
     knopf.addEventListener('click',auf);
     zu.addEventListener('click',function(){ zuMachen(true); });
-    links.forEach(function(a){ a.addEventListener('click',function(){ zuMachen(false); }); });
+    panel.addEventListener('click',function(e){ if(e.target.closest('a')) zuMachen(false); });
     document.addEventListener('keydown',function(e){
       if(panel.hidden) return;
       if(e.key==='Escape'){ zuMachen(true); return; }
       if(e.key==='Tab'){
-        var f=[zu].concat(links), i=f.indexOf(document.activeElement);
+        var f=[zu].concat(links()), i=f.indexOf(document.activeElement);
         if(e.shiftKey&&i<=0){ e.preventDefault(); f[f.length-1].focus(); }
         else if(!e.shiftKey&&i===f.length-1){ e.preventDefault(); f[0].focus(); }
       }
