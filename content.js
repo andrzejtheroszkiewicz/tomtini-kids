@@ -498,7 +498,7 @@ window.TOMTINI = {
     2:"Je ein Buntstift pro Kind (unter 3: Aufkleber).",
     3:"Ein Stoffrest oder Wollknäuel für Mimis Kissen, mit Schleife.",
     4:"Eine Mandarine mit aufgemaltem Gesicht (Rubi).",
-    5:"Ein Teil aus einem 6-teiligen Puzzle (Druckpaket, auf festes Papier drucken; Teile an Tag 5, 9, 14, 18, 22, 24). Am Ende: Tomtes Vorgarten, ohne Tomte.",
+    5:"Ein Teil aus einem 6-teiligen Puzzle (Druckpaket, auf festes Papier drucken; Teile an Tag 5, 9, 14, 18, 22, 24). Am Ende: Tomtes Werkstatt, ohne Tomte.",
     6:"Nikolaustag: Nüsse oder Schokolade sind heute ohnehin dran, Tomte bringt nur den Zapfen.",
     7:"Ein Holzstückchen mit Tomtes Zeichen (Kerbe oder Punkt), größer als ein Daumen.",
     8:"Je ein Paar bunte Socken.",
