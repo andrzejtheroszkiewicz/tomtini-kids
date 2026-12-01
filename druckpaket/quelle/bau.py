@@ -1,6 +1,53 @@
 # Baut das Tomtini-Druckpaket als HTML (A4), das anschließend mit Chromium zu PDF wird.
-import os
+import os, random, math
 F = '/home/claude/tomtini-kids/fonts/'
+
+# Echte Puzzleteile (Nasen/Buchten) statt eines Rechteck-Rasters
+def _tab(x0, y0, x1, y1, sign, seed):
+    rnd = random.Random(seed)
+    jitter = lambda a, b: a + (b - a) * rnd.random()
+    L = math.hypot(x1 - x0, y1 - y0)
+    ux, uy = (x1 - x0) / L, (y1 - y0) / L
+    nx, ny = -uy * sign, ux * sign
+    amp = jitter(0.26, 0.32) * L
+    neck = jitter(0.09, 0.12) * L
+    head = jitter(0.17, 0.21) * L
+    mid = 0.5 + jitter(-0.04, 0.04)
+    def pt(u, v): return (x0 + ux * u * L + nx * v, y0 + uy * u * L + ny * v)
+    p1, p2, p3, p4, p5 = pt(mid - neck/L, 0), pt(mid - head/L, amp*.78), pt(mid, amp*1.12), pt(mid + head/L, amp*.78), pt(mid + neck/L, 0)
+    c1, c2 = pt(mid - neck/L, amp*.35), pt(mid - head/L, amp*.55)
+    c3, c4, c5 = pt(mid - head/L, amp*1.05), pt(mid, amp*1.12), pt(mid, amp*1.12)
+    c6, c7, c8 = pt(mid + head/L, amp*1.05), pt(mid + head/L, amp*.55), pt(mid + neck/L, amp*.35)
+    d = f" L{p1[0]:.2f},{p1[1]:.2f}"
+    d += f" C{c1[0]:.2f},{c1[1]:.2f} {c2[0]:.2f},{c2[1]:.2f} {p2[0]:.2f},{p2[1]:.2f}"
+    d += f" C{c3[0]:.2f},{c3[1]:.2f} {c4[0]:.2f},{c4[1]:.2f} {p3[0]:.2f},{p3[1]:.2f}"
+    d += f" C{c5[0]:.2f},{c5[1]:.2f} {c6[0]:.2f},{c6[1]:.2f} {p4[0]:.2f},{p4[1]:.2f}"
+    d += f" C{c7[0]:.2f},{c7[1]:.2f} {c8[0]:.2f},{c8[1]:.2f} {p5[0]:.2f},{p5[1]:.2f}"
+    d += f" L{x1:.2f},{y1:.2f}"
+    return d
+
+def puzzle_schnitt(W, H, cols, rows, seed):
+    rnd = random.Random(seed)
+    colX = [W * i / cols for i in range(cols + 1)]
+    rowY = [H * i / rows for i in range(rows + 1)]
+    paths = [f"M0,0 L{W:.2f},0 L{W:.2f},{H:.2f} L0,{H:.2f} Z"]
+    for ci in range(1, cols):
+        x = colX[ci]
+        for ri in range(rows):
+            y0, y1 = rowY[ri], rowY[ri + 1]
+            paths.append(f"M{x:.2f},{y0:.2f}" + _tab(x, y0, x, y1, rnd.choice([-1, 1]), seed * 100 + ci * 10 + ri))
+    for ri in range(1, rows):
+        y = rowY[ri]
+        for ci in range(cols):
+            x0, x1 = colX[ci], colX[ci + 1]
+            paths.append(f"M{x0:.2f},{y:.2f}" + _tab(x0, y, x1, y, rnd.choice([-1, 1]), seed * 100 + 50 + ci * 10 + ri))
+    return " ".join(paths)
+
+def puzzle(bild, w_mm, h_mm, cols=3, rows=2, seed=11):
+    d = puzzle_schnitt(w_mm, h_mm, cols, rows, seed)
+    svg = (f'<svg viewBox="0 0 {w_mm:.2f} {h_mm:.2f}" width="{w_mm:.2f}mm" height="{h_mm:.2f}mm" class="puzzle-svg">'
+           f'<path d="{d}" fill="none" stroke="#0f1430" stroke-width=".6" stroke-dasharray="2 1.4"/></svg>')
+    return f'<div class="puzzle" style="width:{w_mm:.2f}mm;height:{h_mm:.2f}mm"><img src="{bild}">{svg}</div>'
 
 def seite(titel, wann, inhalt, hinweis=''):
     h = f'<p class="hinweis">{hinweis}</p>' if hinweis else ''
@@ -78,7 +125,7 @@ seiten.append(f'''<section class="seite deck"><p class="marke">Tomtini · Druckp
 <tr><td>9</td><td>Stern</td><td>Tag 21</td></tr>
 <tr><td>10</td><td>Abschiedsbild</td><td>Tag 22</td></tr>
 <tr><td>11</td><td>Umzugskarton</td><td>Tag 23</td></tr>
-<tr><td>12</td><td>Puzzle Tomtes Vorgarten</td><td>Kleinigkeiten (Tag 5–24)</td></tr>
+<tr><td>12</td><td>Puzzle Tomtes Werkstatt</td><td>Kleinigkeiten (Tag 5–24)</td></tr>
 <tr><td>13</td><td>Ziffern 0–9 für Klemmbausteine</td><td>Zahlentafel</td></tr>
 <tr><td>14</td><td>Gute Besserung, Tunnelbild</td><td>Notfall</td></tr>
 </tbody></table></section>''')
@@ -120,8 +167,8 @@ seiten.append(seite('Abschiedsbild', 'Tag 22',
 seiten.append(seite('Umzugskarton', 'Tag 23', f'<div class="mitte">{karton()}</div>',
   'Außen ausschneiden, an den gepunkteten Linien falten, Laschen einkleben. Das Abschiedsbild passt gefaltet hinein.'))
 
-seiten.append(seite('Puzzle: Tomtes Vorgarten', 'Kleinigkeiten · Tag 5, 9, 14, 18, 22, 24',
-  '<div class="puzzle"><img src="vorgarten.jpg"><div class="schnitte"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>',
+seiten.append(seite('Puzzle: Tomtes Werkstatt', 'Kleinigkeiten · Tag 5, 9, 14, 18, 22, 24',
+  f'<div class="mitte">{puzzle("werkstatt-puzzle.jpg", 182, 182/1.7708)}</div>',
   'Auf festes Papier drucken und an den Linien in sechs Teile schneiden.'))
 
 seiten.append(seite('Ziffern für die Zahlentafel', 'Klemmbausteine',
@@ -174,9 +221,8 @@ figure{{margin:0}} figcaption{{font-size:10pt;line-height:1.35;margin-top:3mm;ma
 .abschied{{flex:1;display:flex;flex-direction:column;gap:5mm}}
 .hand{{font-family:Caveat;font-size:22pt;margin:0}} .gross-h{{font-size:40pt;color:#db3820}}
 .malfeld{{height:190mm;border:2pt solid #0f1430}}
-.puzzle{{position:relative;width:182mm}} .puzzle img{{width:100%;display:block}}
-.schnitte{{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr}}
-.schnitte i{{border:.7pt dashed #fff;outline:.4pt dashed #0f1430}}
+.puzzle{{position:relative}} .puzzle img{{width:100%;height:100%;display:block;object-fit:cover}}
+.puzzle-svg{{position:absolute;left:0;top:0;width:100%;height:100%}}
 .ziffern{{display:grid;grid-template-columns:repeat(5,1fr);gap:8mm 6mm}}
 .ziff{{text-align:center}} .raster{{display:grid;grid-template-columns:repeat(3,9mm);grid-template-rows:repeat(5,9mm);gap:1mm;justify-content:center;background:#3f7a52;padding:2mm;border-radius:1mm;width:max-content;margin:0 auto}}
 .raster i{{background:#356746;border-radius:50%;box-shadow:inset 0 0 0 .6mm #2c5a3c}} .raster i.an{{background:#f2ead2;border-radius:1mm;box-shadow:none}}
