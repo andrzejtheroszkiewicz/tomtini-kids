@@ -63,7 +63,8 @@
     if(state.nope&&state.nope[i-1]&&day.ohne){ paras=paras.slice(); paras[1]=day.ohne; }
     if(day.januarZusatz&&val('bleibt')!=="24"){ paras=paras.slice(); paras.splice(paras.length-2,0,day.januarZusatz); }
     return paras; }
-  function vorabendParas(){ const v=C.vorabend; if($('#figur').checked && !kurz()) return v.briefFigur; return kurz()&&v.kurz?v.kurz:v.brief; }
+  function spaetStart(){ return startDate().getTime()>new Date(2026,11,1).getTime(); }
+  function vorabendParas(){ const v=C.vorabend; if(spaetStart()&&v.spaet) return kurz()&&v.spaet.kurz?v.spaet.kurz:v.spaet.brief; if($('#figur').checked && !kurz()) return v.briefFigur; return kurz()&&v.kurz?v.kurz:v.brief; }
   function letterHTML(paras,ps){ return `<div class="letter">${paras.map(p=>fill(p)).filter(x=>x.trim()).map(x=>`<p>${x}</p>`).join("")}</div>`+(ps&&showPS()?`<div class="ps">${fill(ps)}</div>`:""); }
   function zettelHTML(z){ return `<div class="zettel"><span class="who ${z.von}">${z.von.charAt(0).toUpperCase()+z.von.slice(1)}</span><em>„${fill(z.text)}“</em></div>`; }
   function lego(x){ if($('#lego').checked) return x; return x.replace(/Klemmbausteine/g,"Pappe oder Schachteln").replace(/Bausteinen/g,"Schachteln").replace(/Bausteine/g,"Schachteln"); }
@@ -228,8 +229,8 @@
   // ---- Kalender-Raster: A = klappt unter der Reihe auf, B = eigenes Fenster ----
   let openDay=null, openInit=false, prevSig=null;
   const kalView="a"; try{ localStorage.removeItem("tomtini-ansicht"); }catch(e){}
-  function vorabendHTML(){ const v=C.vorabend;
-    const steps=`<p class="ck-kopf">Zwei Abende vor dem ersten Brief</p><ol class="cks">${ckZeile(-1,"auf","Aufbau","Briefkasten an die Fußleiste","5 Min",`<p>Davor mit einer Gabel drei Vogelspuren in einen Teelöffel Mehl auf Backpapier drücken. Mehr nicht.</p><p class="m">Material: Briefkasten, Mehl, Backpapier, Gabel</p>`)}${ckZeile(-1,"zet","Zettel","Rubis Zettel davorlegen","1 Min",letterHTML(vorabendParas()))}${ckZeile(-1,"ja","Einzug","Tür und Zahlentafel mit der 1",`${v.ja.min} Min`,`<p>${lego(v.ja.x)}</p><p class="m">Material: ${lego(v.ja.m)}</p>`)}</ol>`; const core="";
+  function vorabendHTML(){ const v=C.vorabend; const spaet=spaetStart();
+    const steps=`<p class="ck-kopf">${spaet?"Am Abend vor dem ersten Brief":"Zwei Abende vor dem ersten Brief"}</p><ol class="cks">${ckZeile(-1,"auf","Aufbau","Briefkasten an die Fußleiste","5 Min",`<p>Davor mit einer Gabel drei Vogelspuren in einen Teelöffel Mehl auf Backpapier drücken. Mehr nicht.</p><p class="m">Material: Briefkasten, Mehl, Backpapier, Gabel</p>`)}${ckZeile(-1,"zet","Zettel",spaet?"Tomtes Zettel davorlegen":"Rubis Zettel davorlegen","1 Min",letterHTML(vorabendParas()))}${ckZeile(-1,"ja","Einzug","Tür und Zahlentafel mit der 1",`${v.ja.min} Min`,`<p>${lego(v.ja.x)}</p><p class="m">Material: ${lego(v.ja.m)}</p>`)}</ol>`; const core="";
     const more=`${wantsExtra(-1)||val('aufwand')==="we"?`<div class="zug"><span class="t">Wochenend-Zugabe: ${v.extra.t} <span class="minbadge">${v.extra.min} Min · tagsüber</span></span><span>${v.extra.x}</span><span class="m">Material: ${v.extra.m}</span></div>`:""}<p class="tipp"><b>Vorher vorlesen:</b> „Wie Tomte zu euch kam“, Kapitel 1, 2, 3 und 6 (<a href="#geschichte">hier</a>). Danach weiß das Kind, wer da einzieht und warum ihn niemand sehen darf.</p><p class="tipp"><b>Für euch:</b> ${v.tipp}</p>`;
     return {steps:steps, core:core, more:more, labels:["Vorlesen","Tipps"]}; }
   function eveningMin(i){ if(i<0) return C.vorabend.basis.min; const day=C.tage[i], mode=state.modes[i];
@@ -242,7 +243,7 @@
     h+=`<p class="kal-legende"><span><i class="mk-min">7 Min</i> am Abend</span><span><i class="mk">●</i> Streich geplant <i class="mk">○</i> zweiter Abend</span></p>`;
     h+=`<div class="kal" id="kal">`;
     const vd=dateOf(-2);
-    h+=`<button type="button" class="kal-vor ${state.done.v?"done":""} ${ti>=0?"vorbei":""} ${openDay===-1?"offen":""}" data-open="-1" aria-expanded="${openDay===-1}"><span class="kn">0</span><span class="kt">Vorabend · ${C.vorabend.titel}</span><span class="kd">${fmt(vd)} · Zettel von Rubi${state.done.v?" · ✓":""}</span></button>`;
+    h+=`<button type="button" class="kal-vor ${state.done.v?"done":""} ${ti>=0?"vorbei":""} ${openDay===-1?"offen":""}" data-open="-1" aria-expanded="${openDay===-1}"><span class="kn">0</span><span class="kt">Vorabend · ${C.vorabend.titel}</span><span class="kd">${fmt(vd)} · Zettel von ${spaetStart()?"Tomte":"Rubi"}${state.done.v?" · ✓":""}</span></button>`;
     const newSig={};
     C.tage.forEach((day,i)=>{ const d=dateOf(i), mode=state.modes[i]; const s=val('streichPlan')!=="aus"&&!(state.streichOff||{})[i]&&streichFuer(i); const k=$('#klein').checked&&C.klein[day.n]; const sig=s?s.x.id+":"+s.teil:""; const neu=prevSig!==null&&prevSig[i]!==sig; newSig[i]=sig;
       const cls=["kal-tag", state.done[i]?"done":"", i<ti?"vorbei":"", i===ti?"heute":"", mode?"m-"+mode:"", openDay===i?"offen":"", neu?"neu":"", day.n===1||C.tage[i-1]&&C.tage[i-1].kap!==day.kap?"kap-start":""].join(" ");
@@ -368,7 +369,7 @@
   $('#pvPrint').onclick=()=>{ let ok=false; try{ const before=Date.now(); window.print(); ok=(Date.now()-before)>150 || !window.frameElement; }catch(e){ ok=false; } if(!ok){ $('#pvHint').style.display="block"; } };
   function cell(tag,paras,note,small,ps){ return `<div class="cell"><div class="tag"><span>${tag}</span><span>Tomtini</span></div><div class="body ${small?"small":""}">${paras.map(p=>fill(p)).filter(x=>x.trim()).map(x=>`<p>${x}</p>`).join("")}${ps&&showPS()?`<p style="font-size:11pt;margin-top:2mm">${fill(ps)}</p>`:""}</div>${(Array.isArray(note)?note:note?[note]:[]).map(n=>`<div class="note"><b>${vonName(n.von)}</b>„${fill(n.text)}“</div>`).join("")}</div>`; }
   function sheets(cells,cut){ let out=""; for(let i=0;i<cells.length;i+=4){ const chunk=cells.slice(i,i+4); while(chunk.length<4) chunk.push(`<div class="cell empty"></div>`); out+=`<div class="sheet"><div class="cut">${cut}</div><div class="grid4">${chunk.join("")}</div></div>`; } return out; }
-  function printBriefe(){ const cells=[]; cells.push(cell("Vorabend · von Rubi",vorabendParas(),null,false));
+  function printBriefe(){ const cells=[]; cells.push(cell("Vorabend · von "+(spaetStart()?"Tomte":"Rubi"),vorabendParas(),null,false));
     C.tage.forEach((day,i)=>{ const paras=briefParas(day,i); const long=paras.join(" ").length>520;
       if(day.zettelDoppel){ cells.push(cell("Tag "+day.n,paras,null,false)); day.zettelDoppel.forEach(z=>cells.push(cell("Tag "+day.n+" · Zettel von "+vonName(z.von),[z.text],null))); return; }
       cells.push(cell("Tag "+day.n,paras,day.zettelDoppel||day.zettel||null,long,day.ps)); });

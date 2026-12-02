@@ -26,7 +26,11 @@ window.TOMTINI = {
     basis: { t: "Briefkasten und Rubis Ankündigung", x: "Nur den Briefkasten an der Fußleiste anbringen, den Rubi-Zettel davor. Drei Vogelspuren mit einer Gabel in einem Teelöffel Mehl auf Backpapier, mehr nicht. Rubis Zettel wird am Morgen danach gelesen, Tür und Tafel kommen am selben oder nächsten Abend, der erste Tomte-Brief am Morgen darauf (bei Start 1.12.: Zettel am 30.11., Tür am Abend des 30.11.).", m: "Briefkasten, Mimi-Bild, Mehl, Backpapier, Gabel", min: 8, zeit: "zwei Abende vor Tag 1 (bei Start 1.12.: Abend des 29.11.)" },
     ja: { t: "Einzug: Tür und Zahlentafel", x: "Am selben oder nächsten Abend: Tür anbringen (Tomtes Haus aus Papier oder aus Klemmbausteinen, beide Anleitungen auf tomtini.kids, oder eine gekaufte Tür) und daneben die Zahlentafel mit der 1 (Zahlenschild aus dem Papier-Set oder Zahl aus Steinen). Die graue Mimi aus dem Druckpaket ausschneiden und schlafend auf den Briefkasten legen.", m: "Tür, Zahlentafel, Mimi-Bild", min: 15, zeit: "abends nach dem Briefkasten" },
     extra: { t: "Tomtes Haus bauen", x: "Nach dem Briefkasten helfen die Kinder tagsüber mit: mit Klemmbausteinen das Haus bauen (18 Schritte) oder Baustellen-Teile aus dem Papier-Set ausschneiden. Haus und Briefkasten aus Papier habt ihr vorher fertig. Die Kinder wissen nur: Jemand sehr Kleines braucht ein Haus.", m: "Klemmbausteine oder Papier-Set, Schere, Klebestift", min: 45 },
-    tipp: "Heute Abend auch die Tomte-Kiste anlegen: ein Schuhkarton, in den alles wandert, was die Kinder Tomte geben. Daraus wird am Ende das Finale. Druckt die Notfall-Briefe gleich mit und legt sie in die Kiste."
+    tipp: "Heute Abend auch die Tomte-Kiste anlegen: ein Schuhkarton, in den alles wandert, was die Kinder Tomte geben. Daraus wird am Ende das Finale. Druckt die Notfall-Briefe gleich mit und legt sie in die Kiste.",
+    spaet: {
+      brief: ["Hallo {kinder},", "normalerweise fange ich früher an. Aber ich musste Rudolf helfen, er hatte Ärger mit seinem Hufeisen.", "Deshalb bin ich ein paar Tage später dran. Zum Glück bin ich jetzt hier. Ich mache es mir gemütlich."],
+      kurz: ["Hallo {kinder},", "ich musste Rudolf helfen, er hatte Ärger mit seinem Hufeisen.", "Ein paar Tage später, aber jetzt bin ich da."]
+    }
   },
   tage: [
     { n: 1, kap: 1, titel: "Die Tür ist da",

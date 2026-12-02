@@ -22,6 +22,11 @@
     '<div class="muede" hidden>' +
       '<label class="muede-l" for="muedeName">Namen der Kinder</label>' +
       '<input type="text" id="muedeName" placeholder="z. B. Lina, Paul" autocomplete="off">' +
+      '<p class="muede-spaet-link"><button type="button" class="wege-link" id="muedeSpaetBtn">Später starten?</button></p>' +
+      '<div class="muede-spaet" hidden>' +
+        '<label class="muede-l" for="muedeStart">Ihr fangt an am</label>' +
+        '<input type="date" id="muedeStart" min="2026-12-02" max="2026-12-24">' +
+      '</div>' +
       '<div class="muede-druck">' +
         '<button type="button" class="btn btn-primary" data-druck="pBriefe">Alle 24 Briefe drucken</button>' +
         '<button type="button" class="btn btn-primary" data-druck="pPlan">Elternplan drucken</button>' +
@@ -36,6 +41,12 @@
   box.hidden = true;
 
   var wege = w.querySelector('.wahl'), muede = w.querySelector('.muede'), zur = w.querySelector('.wege-zurueck'), wieder = w.querySelector('.wege-wieder'), name = w.querySelector('#muedeName'), form = document.getElementById('form');
+  var spaetBtn = w.querySelector('#muedeSpaetBtn'), spaetBox = w.querySelector('.muede-spaet'), spaetInput = w.querySelector('#muedeStart'), startInput = document.getElementById('start');
+  spaetBtn.addEventListener('click', function () { spaetBox.hidden = !spaetBox.hidden; if (!spaetBox.hidden) spaetInput.focus({ preventScroll: true }); });
+  spaetInput.addEventListener('change', function () {
+    startInput.value = spaetInput.value || '2026-12-01';
+    startInput.dispatchEvent(new Event('change', { bubbles: true }));
+  });
   function sanft(el) {
     var r = el.getBoundingClientRect();
     if (r.top < 60 || r.top > innerHeight * .6) window.scrollTo({ top: scrollY + r.top - 80, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
